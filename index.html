@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boshra's Universe ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="twinkle"></div>
+
+    <!-- INTRO -->
+    <main id="introScreen" class="screen active">
+        <div class="intro-content">
+            <p class="eyebrow">A LITTLE STORY BEFORE SLEEP</p>
+            <h1>BOSHRA'S <span>UNIVERSE</span></h1>
+            <p class="intro-description">
+                مش كل الحكايات بتبدأ بـ كان يا ما كان...
+                <br>
+                بعض الحكايات بتبدأ بوجود شخص مميز.
+            </p>
+            <button id="startButton" class="main-button">
+                ابدئي الحكاية ✦
+            </button>
+            <p class="footer">A WORLD MADE JUST FOR YOU ♡</p>
+        </div>
+    </main>
+
+    <!-- PASSWORD -->
+    <section id="passwordScreen" class="screen">
+        <div class="password-card">
+            <div class="lock-icon">🔐</div>
+            <p class="eyebrow">A SECRET GATE</p>
+            <h2>قبل ما تبدأ الحكاية...</h2>
+
+            <div class="opening-message">
+                <p>
+                    قبل ما تفتحي البوابة دي، عايزك تعرفي حاجة...
+                </p>
+                <p>
+                    العالم اللي وراها مش مجرد شوية نجوم وحكايات،
+                    ده عالم اتعمل مخصوص عشانك.
+                    عالم مفيهوش بطلة غيرك، وكل خطوة فيه
+                    مستنياكي تكتشفيها بنفسك.
+                </p>
+                <p>
+                    يمكن الحكاية دي تكون خيالية،
+                    لكن الشخص اللي الحكاية معمولة عشانه حقيقي جدًا.
+                    وإنتِ أجمل جزء فيها.
+                </p>
+                <p class="message-signature">
+                    مستعدة تدخلي عالمك؟ ❤️
+                </p>
+            </div>
+
+            <p class="sub-text">كل الحكايات ليها مفتاح... اكتبي مفتاحك.</p>
+
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="اكتبي الرمز السري"
+                inputmode="numeric"
+                autocomplete="off"
+            >
+
+            <button id="unlockButton" class="main-button">
+                افتحي البوابة ✨
+            </button>
+
+            <p id="passwordFeedback" class="feedback"></p>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="galaxyScreen" class="screen">
+        <header class="galaxy-header">
+            <p class="eyebrow">WELCOME TO YOUR WORLD</p>
+            <h1>عالم بشرى السحري</h1>
+            <p class="sub-text">
+                خمس حكايات... وسر واحد مستنيكي في النهاية.
+            </p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>رحلتك في الحكاية</span>
+                <span id="progressText">0 / 5</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="chapter-map">
+            <button class="chapter" data-index="0">
+                <span class="chapter-icon">⭐</span>
+                <span class="chapter-name">النجمة الضائعة</span>
+                <span class="chapter-status">●</span>
+            </button>
+
+            <button class="chapter" data-index="1" disabled>
+                <span class="chapter-icon">🌷</span>
+                <span class="chapter-name">حديقة الأمنيات</span>
+                <span class="chapter-status">🔒</span>
+            </button>
+
+            <button class="chapter" data-index="2" disabled>
+                <span class="chapter-icon">🌳</span>
+                <span class="chapter-name">الغابة السحرية</span>
+                <span class="chapter-status">🔒</span>
+            </button>
+
+            <button class="chapter" data-index="3" disabled>
+                <span class="chapter-icon">🌙</span>
+                <span class="chapter-name">ساعة القمر</span>
+                <span class="chapter-status">🔒</span>
+            </button>
+
+            <button class="chapter" data-index="4" disabled>
+                <span class="chapter-icon">💗</span>
+                <span class="chapter-name">السر الأخير</span>
+                <span class="chapter-status">🔒</span>
+            </button>
+        </div>
+
+        <p class="map-footer">EVERY CHAPTER BRINGS YOU CLOSER ♡</p>
+    </section>
+
+    <!-- CHAPTER MODAL -->
+    <div id="chapterModal" class="modal hidden">
+        <div class="modal-card">
+            <button id="closeModal" class="close-button">×</button>
+
+            <p id="chapterNumber" class="eyebrow"></p>
+            <h2 id="chapterTitle"></h2>
+
+            <div id="storyText" class="story-text"></div>
+
+            <!-- NORMAL QUIZZES -->
+            <div id="challengeArea" class="challenge-area hidden">
+                <div class="divider"></div>
+                <h3 id="questionTitle">لغز الحكاية ✦</h3>
+                <p id="questionText"></p>
+                <div id="answerOptions" class="answer-options"></div>
+                <p id="answerFeedback" class="feedback"></p>
+            </div>
+
+            <!-- SYMBOL PUZZLE -->
+            <div id="symbolPuzzle" class="challenge-area hidden">
+                <div class="divider"></div>
+                <h3>سر الرموز الأربعة</h3>
+                <p class="puzzle-description">
+                    اختاري الرموز بالترتيب الصحيح. كل رمز ليه مكان،
+                    وكل مكان بيحكي جزء من الحكاية.
+                </p>
+
+                <button id="showHintButton" class="hint-button">
+                    محتاجة تلميح؟
+                </button>
+
+                <p id="symbolHint" class="hint-text hidden">
+                    أربع رموز تحمل سرًا صغيرًا...
+                    ابدئي بما يضيء ليلك، ثم اتبعي ما يلمع في السماء،
+                    وبعده ما يسكن القلب، وأخيرًا ما يجعل كل شيء يتلألأ.
+                </p>
+
+                <div id="symbolOptions" class="symbol-options">
+                    <button class="symbol-choice" data-symbol="heart">💗</button>
+                    <button class="symbol-choice" data-symbol="sparkle">✨</button>
+                    <button class="symbol-choice" data-symbol="moon">🌙</button>
+                    <button class="symbol-choice" data-symbol="star">⭐</button>
+                </div>
+
+                <p class="sequence-label">ترتيبك:</p>
+                <div id="symbolSequence" class="sequence-box"></div>
+
+                <button id="checkSymbolsButton" class="main-button small-button">
+                    تأكدي من الترتيب
+                </button>
+
+                <button id="clearSymbolsButton" class="hint-button">
+                    امسحي الترتيب
+                </button>
+
+                <p id="symbolFeedback" class="feedback"></p>
+            </div>
+
+            <!-- WORD PUZZLE -->
+            <div id="wordPuzzle" class="challenge-area hidden">
+                <div class="divider"></div>
+                <h3>الرسالة الأخيرة</h3>
+                <p class="puzzle-description">
+                    جمعتي أجزاء الحكاية، ودلوقتي فاضل ترتبي الكلمات
+                    عشان تكتشفي الرسالة اللي كانت مستنياكي من البداية.
+                </p>
+
+                <div id="wordOptions" class="word-options"></div>
+
+                <p class="sequence-label">رسالتك:</p>
+                <div id="wordSequence" class="sequence-box word-sequence"></div>
+
+                <button id="checkWordsButton" class="main-button small-button">
+                    اكشفي الرسالة ✦
+                </button>
+
+                <button id="clearWordsButton" class="hint-button">
+                    ابدئي من جديد
+                </button>
+
+                <p id="wordFeedback" class="feedback"></p>
+            </div>
+
+            <button id="continueButton" class="main-button continue-button">
+                كمّلي الحكاية ✦
+            </button>
+
+            <!-- ENDING -->
+            <div id="finalEnding" class="final-ending hidden">
+                <div class="final-heart">♡</div>
+                <p class="eyebrow">THE LAST PAGE</p>
+                <h2>ولأنك تستاهلي أجمل الحكايات...</h2>
+
+                <div class="ending-text">
+                    <p>
+                        وفي آخر صفحة من الحكاية، وقفتي قدام بوابة
+                        كبيرة من النور. مكنش وراها قصر، ولا كنز،
+                        ولا عالم تاني زي اللي شفتيه في رحلتك.
+                    </p>
+
+                    <p>
+                        كان وراها رسالة صغيرة، مكتوبة بخط هادي،
+                        كأنها كانت مستنياكي من أول يوم:
+                    </p>
+
+                    <p>
+                        "يمكن قابلتي نجوم كتير في رحلتك،
+                        وشوفتي حدائق مليانة أمنيات،
+                        وعديتي غابات وقصور بعيدة...
+                        لكن كل الأماكن دي مكانتش هي الحكاية الحقيقية."
+                    </p>
+
+                    <p>
+                        "الحكاية الحقيقية كانت في كل لحظة ضحكتي فيها،
+                        وفي كل مرة خليتي يوم عادي يبقى مختلف،
+                        وفي كل تفصيلة صغيرة خلت وجودك له معنى."
+                    </p>
+
+                    <p>
+                        "مش لازم تكوني أميرة في قصر،
+                        ولا نجمة بعيدة في السما،
+                        عشان تكوني مميزة...
+                        كفاية إنك تكوني إنتِ."
+                    </p>
+
+                    <p>
+                        ولو كان ينفع أختار نهاية واحدة لكل الحكايات،
+                        كنت هختار إن كل حاجة حلوة تفضل حواليكي،
+                        وإن ضحكتك متغيبش،
+                        وإن الأيام الجاية تكون أحنّ عليكي من اللي فات.
+                    </p>
+
+                    <p class="ending-highlight">
+                        كل شيء جميل يبدأ بكِ. ❤️
+                    </p>
+
+                    <p>
+                        ودي مش نهاية الحكاية...
+                        دي بس آخر صفحة في كتاب،
+                        ولسه فيه حكايات كتير مستنية تتكتب.
+                    </p>
+                </div>
+
+                <img src="boshra.jpg" alt="Boshra" class="final-photo">
+
+                <p class="ending-signature">
+                    YOU WILL ALWAYS BE THE MAGIC ♡
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
